@@ -103,3 +103,19 @@ v1→...→v29回头改旧作(09-25)→v30好好说话(09-27)→ **v31细节选�
 
 ### 版本演进
 （本次无更新，维持 v31 细节选择+散文主线，2026-09-30）
+
+
+## 2026-12-15
+
+### 执行状态
+- **状态**: ⏸️ 跳过（抖音抓取被 Argus 风控拦截，环境出口 IP）
+- **目标账号**: 柳碧青讲文学 (sec_uid: MS4wLjABAAAAYZmuPkbTTK4zfHScooI-WCr7FQ7O2L5O7Asyl8GcU7Y)
+- **抓取备注**: 本次沙箱环境重置，任务指定的 `dyvenv` 与 `dy_fetch_latest.py` 不存在；改用兜底抓取：
+  - `www.douyin.com/aweme/v1/web/aweme/post/` 经 4 次重试（间隔 3/6/9/12 秒）全部 HTTP 403 `Blocked by ArgusSecurityPlugin Uifid Not Found`
+  - `www.iesdouyin.com/web/api/v2/aweme/post/` 返回 HTTP 200 但响应体为空（静默拦截）
+  - 判定为出口 IP 被 Argus 风控拦截，非「无新视频」。
+- **说明**: 未误报为「无新视频」；仅为出口 IP 被风控拦截，作者缓存期内是否有新视频不可见。
+- **动作**: 不进行蒸馏，不改动 SKILL.md / latest-transcripts.md；仅追加本跳过记录。
+
+### 版本演进
+（本次无更新，维持 v31 细节选择+散文主线，2026-09-30）
